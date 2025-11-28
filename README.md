@@ -1,70 +1,151 @@
-# Getting Started with Create React App
+# 🏢 Employee Management System
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern Employee Management application built with **React**, **Redux Saga**, and **Bootstrap**, featuring a mock backend powered by **JSON Server**.
 
-## Available Scripts
+## ✨ Features
 
-In the project directory, you can run:
+- ✅ **Full CRUD Operations**: Create, Read, Update, and Delete employees
+- 🎨 **Premium Bootstrap UI**: Professional, responsive design
+- 📊 **Pagination**: Navigate through employee lists with ease (5 per page)
+- 🔄 **Redux Saga**: Elegant side-effect management
+- 💾 **Data Persistence**: All changes saved to JSON database
+- 📱 **Responsive**: Works on desktop, tablet, and mobile
 
-### `npm start`
+## 🚀 Quick Start
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Prerequisites
+- Node.js (v14 or higher)
+- npm (v6 or higher)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### Installation
 
-### `npm test`
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Running the Application
 
-### `npm run build`
+**IMPORTANT:** You need to run BOTH servers simultaneously!
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+#### Option 1: Two Terminals (Recommended)
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+**Terminal 1 - Start JSON Server (Backend):**
+```bash
+npx json-server db.json --port 5000
+```
+✅ Server runs at: `http://localhost:5000`
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+**Terminal 2 - Start React App (Frontend):**
+```bash
+npm start
+```
+✅ App runs at: `http://localhost:3000`
 
-### `npm run eject`
+#### Option 2: Install Concurrently
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```bash
+npm install --save-dev concurrently
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Add to `package.json` scripts:
+```json
+"dev": "concurrently \"npx json-server db.json --port 5000\" \"npm start\""
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Then run:
+```bash
+npm run dev
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## 📖 Usage
 
-## Learn More
+### Adding an Employee
+1. Fill out the form with employee details (Name and Email are required)
+2. Click "➕ Add" button
+3. Employee appears in the table below
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Editing an Employee
+1. Click "✏️ Edit" button on any employee row
+2. Form populates with employee data
+3. Make changes and click "💾 Update"
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Deleting an Employee
+1. Click "🗑️ Delete" button on any employee row
+2. Confirm the deletion
+3. Employee is removed from the list
 
-### Code Splitting
+### Pagination
+- Navigate using "Previous" and "Next" buttons
+- Click page numbers to jump to specific pages
+- Shows 5 employees per page
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## 🏗️ Project Structure
 
-### Analyzing the Bundle Size
+```
+employee-saga-app/
+├── src/
+│   ├── components/
+│   │   ├── EmployeeForm.jsx     # Add/Edit form
+│   │   └── EmployeeList.jsx    # Table with pagination
+│   ├── features/employee/
+│   │   └── employeeSlice.js     # Redux slice
+│   ├── store/
+│   │   ├── saga/
+│   │   │   └── employeeSaga.js  # Saga middleware
+│   │   └── store.js             # Redux store
+│   ├── App.js                   # Main component
+│   └── main.jsx                 # Entry point
+├── db.json                      # JSON Server database
+├── ARCHITECTURE.md              # Architecture documentation
+└── DEVELOPMENT_GUIDE.md         # Development guide
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## 🛠️ Tech Stack
 
-### Making a Progressive Web App
+- **Frontend:** React 18.3.1
+- **State Management:** Redux Toolkit + Redux Saga
+- **UI Framework:** Bootstrap 5.3.8
+- **Backend (Mock):** JSON Server 1.0.0
+- **HTTP Client:** Axios 1.13.2
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## 📚 Documentation
 
-### Advanced Configuration
+- [ARCHITECTURE.md](./ARCHITECTURE.md) - System architecture and data flow
+- [DEVELOPMENT_GUIDE.md](./DEVELOPMENT_GUIDE.md) - Detailed development guide
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## 🐛 Troubleshooting
 
-### Deployment
+**Issue:** Port already in use
+- **Solution:** Kill the process or use a different port
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+**Issue:** Employee list not showing
+- **Solution:** Make sure JSON Server is running on port 5000
 
-### `npm run build` fails to minify
+**Issue:** Changes not persisting
+- **Solution:** Verify JSON Server is running and check `db.json` file
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## 📝 API Endpoints
+
+JSON Server automatically creates REST endpoints:
+
+- `GET /employees` - Fetch all employees
+- `POST /employees` - Create new employee
+- `PUT /employees/:id` - Update employee
+- `DELETE /employees/:id` - Delete employee
+
+## 🎯 Future Enhancements
+
+- [ ] Search and filter functionality
+- [ ] Sort by columns
+- [ ] Export to CSV/Excel
+- [ ] Employee photos
+- [ ] Advanced validation
+
+## 📄 License
+
+MIT
+
+## 👨‍💻 Author
+
+Built with ❤️ using React, Redux Saga, and Bootstrap
